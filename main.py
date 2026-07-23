@@ -7,9 +7,17 @@ def process_command(command):
         print ("sampai jumpa lagi")
         return False
     elif "buka" in command:
-        browser = None
-        if"chrome" in command:
-            browser = "chrome"
+        ditemukan_web = False
+        for nama_web in website:
+            if nama_web in command:
+                url = website[nama_web]
+                browser = None
+                if "chrome" in command:
+                    apps["chrome"](url)
+                elif "brave" in command:
+                    apps["brave"](url)
+                ditemukan_web = True
+                return True
         ditemukan = False #kalo ga false nanti user nginput "buka" doang program berhasil dijalankan dan minta inputan baru
         for nama_app in apps:
             if nama_app in command:
