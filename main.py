@@ -17,8 +17,7 @@ def process_command(command):
                 elif "brave" in command:
                     apps["brave"](url)
                 else :
-                    import webbrowser
-                    webbrowser.open(url)
+                    apps["chrome"](url)
                 ditemukan_web = True
                 return True
         ditemukan = False #kalo ga false nanti user nginput "buka" doang program berhasil dijalankan dan minta inputan baru
